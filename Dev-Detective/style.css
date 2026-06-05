@@ -1,0 +1,77 @@
+:root {
+    --bg-color: #f4f7f6;
+    --container-bg: #ffffff;
+    --text-color: #333333;
+    --input-border: #ccc;
+    --input-bg: #ffffff;
+    --button-bg: #007bff;
+    --button-hover: #0056b3;
+    --repo-bg: #e9ecef;
+    --repo-link: #007bff;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+    --bg-color: #1e1e2e;
+    --container-bg: #252538;
+    --text-color: #f8f8f2;
+    --input-border: #44475a;
+    --input-bg: #1e1e2e;
+    --button-bg: #ff79c6;
+    --button-hover: #bd93f9;
+    --repo-bg: #2f2f48;
+    --repo-link: #8be9fd;
+    --shadow: rgba(0, 0, 0, 0.4);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    padding: 50px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    background: var(--container-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px var(--shadow);
+    width: 100%;
+    max-width: 600px;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header-section { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.theme-btn { padding: 8px 10px; background-color: var(--repo-bg); color: var(--text-color); border: none; border-radius: 20px; cursor: pointer; font-weight: bold; margin-left: 5px;}
+
+.search-box { display: flex; margin-bottom: 20px; }
+.search-box input { flex: 1; padding: 10px; border: 1px solid var(--input-border); background-color: var(--input-bg); color: var(--text-color); border-radius: 5px; }
+.search-box button { padding: 10px 20px; background-color: var(--button-bg); color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px; }
+.search-box button:hover { background-color: var(--button-hover); }
+
+.state-msg { text-align: center; display: none; margin: 20px 0; font-weight: bold; color: var(--button-bg); }
+.error-msg { color: #ff5555 !important; }
+
+/* Cards & Battle Grid */
+.card { text-align: center; padding: 20px; border-radius: 10px; transition: border 0.3s; }
+.card img { width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--button-bg); }
+
+.battle-grid { display: flex; gap: 20px; justify-content: center; }
+.battle-grid .card { flex: 1; background: var(--bg-color); border: 2px solid transparent;}
+
+/* Winner & Loser Highlight Classes */
+.winner-card { border-color: #50fa7b !important; box-shadow: 0 0 15px #50fa7b; }
+.loser-card { border-color: #ff5555 !important; opacity: 0.7; }
+.winner-text { color: #50fa7b; font-weight: bold; }
+.loser-text { color: #ff5555; font-weight: bold; }
+
+.repos-list { list-style: none; padding: 0; text-align: left; }
+.repos-list li { background: var(--repo-bg); margin: 5px 0; padding: 10px; border-radius: 5px; }
+.repos-list a { text-decoration: none; color: var(--repo-link); font-weight: bold; }
+/* Hide empty profile card by default */
+#profile-card {
+    display: none;
+}

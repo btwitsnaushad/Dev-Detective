@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev-Detective | GitHub Search</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="header-section">
+        <h2>Dev-Detective</h2>
+        <div>
+            <button id="mode-toggle-btn" class="theme-btn">⚔️ Battle Mode</button>
+            <button id="theme-toggle-btn" class="theme-btn">🌙 Dark Mode</button>
+        </div>
+    </div>
+    
+    <div id="single-search-section">
+        <div class="search-box">
+            <input type="text" id="username-input" placeholder="Enter GitHub username...">
+            <button id="search-btn">Search</button>
+        </div>
+        <div id="loading" class="state-msg">Loading... Please wait.</div>
+        <div id="error" class="state-msg error-msg">User Not Found</div>
+
+        <div id="profile-card" class="card">
+            <img id="avatar" src="" alt="User Avatar">
+            <h3 id="name"></h3>
+            <p><strong>Joined:</strong> <span id="join-date"></span></p>
+            <p id="bio"></p>
+            <a id="portfolio" href="#" target="_blank">View GitHub Profile</a>
+            <div class="repos-section">
+                <h4>Top 5 Latest Repositories</h4>
+                <ul id="repos-list" class="repos-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="battle-section" style="display: none;">
+        <div class="search-box">
+            <input type="text" id="user1-input" placeholder="Username 1">
+            <h3 style="margin: 0 10px; align-self: center;">VS</h3>
+            <input type="text" id="user2-input" placeholder="Username 2">
+            <button id="battle-btn">Fight!</button>
+        </div>
+        
+        <div id="battle-loading" class="state-msg">Calculating Stars... Please wait.</div>
+        <div id="battle-error" class="state-msg error-msg">One or both users not found!</div>
+
+        <div id="battle-results" class="battle-grid" style="display: none;">
+            
+            <div id="battle-card-1" class="card">
+                <img id="avatar-1" src="" alt="User 1">
+                <h3 id="name-1"></h3>
+                <h2>⭐ <span id="stars-1">0</span></h2>
+                <p>Total Stars</p>
+                <h3 id="result-text-1" class="result-text"></h3>
+            </div>
+
+            <div id="battle-card-2" class="card">
+                <img id="avatar-2" src="" alt="User 2">
+                <h3 id="name-2"></h3>
+                <h2>⭐ <span id="stars-2">0</span></h2>
+                <p>Total Stars</p>
+                <h3 id="result-text-2" class="result-text"></h3>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
